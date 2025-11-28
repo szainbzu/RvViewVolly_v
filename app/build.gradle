@@ -1,0 +1,50 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    namespace 'com.example.rvviewvolley'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.rvviewvolley"
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+
+    dependencies {
+        // Android core (your existing catalog libs)
+        implementation libs.appcompat
+        implementation libs.material
+        implementation libs.activity
+        implementation libs.constraintlayout
+
+        // ✅ Add these required dependencies
+        implementation libs.recyclerview          // RecyclerView
+        implementation libs.volley                // Volley for API calls
+        implementation libs.gson
+
+        // Unit & UI Tests (already in your config)
+        testImplementation libs.junit
+        androidTestImplementation libs.ext.junit
+        androidTestImplementation libs.espresso.core
+    }
+}
